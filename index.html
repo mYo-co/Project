@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05291d">
+<meta name="description" content="Descobre como começar a aprender inglês com a mYo School.">
+<title>Aprenda Falando | mYo School</title>
+<style>
+:root{color-scheme:dark;--green:#05291d;--green2:#0b4631;--gold:#f3c65c;--cream:#fff9e9}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#031a12;color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+body{display:flex;justify-content:center;background:radial-gradient(ellipse at 50% 0%,#164c35 0,#031a12 65%)}
+.shell{width:min(100%,520px);min-height:100svh;padding:12px 12px 24px;display:flex;flex-direction:column;gap:10px}
+header{display:flex;align-items:center;justify-content:space-between;padding:5px 4px}
+.logo{font-weight:900;font-size:25px;letter-spacing:-1.5px;line-height:.85}.logo small{display:block;font-size:10px;letter-spacing:2px;text-align:center;margin-top:5px}
+.pill{border:1px solid #b9d8bd;border-radius:30px;padding:7px 12px;font-size:11px;color:#e8f6e9;background:#ffffff0d}
+.player{position:relative;width:100%;aspect-ratio:9/16;max-height:calc(100svh - 150px);min-height:430px;overflow:hidden;border-radius:22px;background:#061e15;box-shadow:0 18px 60px #0008;border:1px solid #ffffff22}
+video{width:100%;height:100%;object-fit:cover;display:block;background:#061e15}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#00170a44,transparent 25%,transparent 65%,#00170a77)}
+.topline{position:absolute;top:12px;left:12px;right:12px;display:flex;align-items:center;gap:8px;z-index:3}
+.progress{display:flex;gap:4px;flex:1}.progress i{height:3px;border-radius:9px;background:#ffffff55;flex:1;overflow:hidden}.progress i b{display:block;height:100%;width:0;background:var(--gold)}
+.counter{font-size:10px;background:#00190fc9;border:1px solid #ffffff30;padding:5px 8px;border-radius:20px}
+.start{position:absolute;inset:0;display:grid;place-items:center;z-index:5;background:linear-gradient(#00180a55,#00180a88);padding:30px;text-align:center}
+.startbox{max-width:300px}.startbox h1{font-size:clamp(34px,9vw,48px);line-height:.98;margin:0 0 12px;font-weight:900;letter-spacing:-1.8px}.startbox h1 span{color:var(--gold)}.startbox p{font-size:14px;line-height:1.5;color:#e4eee6;margin:0 0 20px}
+.goldbtn{border:0;border-radius:999px;padding:15px 22px;background:linear-gradient(110deg,#f6d477,#e8a928);color:#142317;font-size:15px;font-weight:850;box-shadow:0 7px 24px #e5ad3b55;cursor:pointer}
+.quizveil{position:absolute;inset:0;z-index:4;display:flex;align-items:flex-end;padding:16px;background:linear-gradient(180deg,#00180a00 12%,#00180a66 43%,#00180ad9 100%);backdrop-filter:blur(0);opacity:0;visibility:hidden;transition:opacity .45s ease,backdrop-filter .45s ease}
+.quizveil.show{opacity:1;visibility:visible;backdrop-filter:blur(7px)}
+.quizcard{width:100%;padding:17px 15px 15px;border:1px solid #ffffff42;border-radius:20px;background:linear-gradient(145deg,#ffffffeb,#e9f1e8f2);color:#103321;box-shadow:0 12px 40px #0005;transform:translateY(18px);transition:transform .45s ease}
+.quizveil.show .quizcard{transform:translateY(0)}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#52715d;text-transform:uppercase}
+.quizcard h2{font-size:21px;line-height:1.12;margin:7px 0 13px;letter-spacing:-.5px}
+.answers{display:grid;gap:8px}.answer{width:100%;text-align:left;border:1px solid #b7cbbb;border-radius:12px;padding:12px 13px;background:#fff;color:#153a28;font-weight:700;font-size:13px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.answer em{font-style:normal;display:grid;place-items:center;width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:#e8f0e7;color:#285b3c;font-size:11px}
+.answer.selected{border-color:#b7831c;background:#fff8e4;box-shadow:0 0 0 2px #edc45d55}
+.answer:focus-visible,.goldbtn:focus-visible{outline:3px solid #f3c65c;outline-offset:3px}
+.quizhint{font-size:10px;color:#56715f;margin:10px 0 0;text-align:center}
+.result{display:none;text-align:center}.result.show{display:block}.result h2{margin:6px 0;font-size:23px}.result p{font-size:13px;line-height:1.45;color:#355542}.result .goldbtn{width:100%;margin-top:8px}
+.footer{text-align:center;color:#b9d0c1;font-size:10px;padding:2px 0 8px}
+@media(min-width:600px){.shell{padding-top:18px}.player{max-height:78svh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>
+
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1764603614560448');
+
+/* Meta Pixel + Conversions API: o mesmo event_id é enviado nos dois canais. */
+window.myoMetaEvent = function(eventName, customData = {}, isCustom = false) {
+  const eventId = 'myo_' + eventName.toLowerCase() + '_' +
+    (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + '_' + Math.random().toString(16).slice(2));
+  if (typeof window.fbq === 'function') {
+    if (isCustom) window.fbq('trackCustom', eventName, customData, { eventID: eventId });
+    else window.fbq('track', eventName, customData, { eventID: eventId });
+  }
+  const readCookie = name => {
+    const item = document.cookie.split('; ').find(row => row.startsWith(name + '='));
+    return item ? decodeURIComponent(item.split('=').slice(1).join('=')) : undefined;
+  };
+  const payload = {
+    eventName, eventId, customData, url: location.href,
+    fbp: readCookie('_fbp'), fbc: readCookie('_fbc'),
+    externalId: (() => { try { return localStorage.getItem('myo_visitor_id') || undefined; } catch (_) { return undefined; } })()
+  };
+  fetch('https://myo-tracking.trunkstruly.workers.dev/_api/meta-event', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload), keepalive: true
+  }).catch(() => {});
+  return eventId;
+};
+
+window.myoMetaEvent('PageView');
+window.myoMetaEvent('ViewContent', {content_name: 'mYo School — Quiz de Inglês', content_category: 'Educação online', content_ids: ['curso-ingles']});
+
+</script>
+</head>
+<body>
+<main class="shell">
+<header><div class="logo">mYo<small>SCHOOL</small></div><div class="pill">CURSO ONLINE DE INGLÊS</div></header>
+<section class="player" aria-label="Quiz em vídeo mYo School">
+  <video id="story" playsinline preload="metadata" disablepictureinpicture></video>
+  <div class="shade"></div>
+  <div class="topline"><div class="progress" id="progress"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><span class="counter" id="counter">01 / 05</span></div>
+  <div class="start" id="start">
+    <div class="startbox"><h1>Aprenda<br><span>Falando.</span></h1><p>Há algo sobre aprender inglês que talvez ainda não tenhas descoberto. Assiste e responde à pergunta no final.</p><button class="goldbtn" id="begin">COMEÇAR ▶</button></div>
+  </div>
+  <div class="quizveil" id="quizveil">
+    <div class="quizcard" id="quizcard">
+      <div id="questionview">
+        <div class="eyebrow">A tua vez · pergunta rápida</div>
+        <h2>Qual seria a tua maior dificuldade com o inglês?</h2>
+        <div class="answers">
+          <button class="answer" data-answer="Falar sem vergonha"><em>A</em><span>Falar sem vergonha.</span></button>
+          <button class="answer" data-answer="Compreender quando alguém fala"><em>B</em><span>Compreender quando alguém fala.</span></button>
+          <button class="answer" data-answer="Construir frases correctamente"><em>C</em><span>Construir frases correctamente.</span></button>
+          <button class="answer" data-answer="Começar do zero"><em>D</em><span>Começar do zero.</span></button>
+        </div>
+        <p class="quizhint">Escolhe a opção que mais se aproxima da tua realidade.</p>
+      </div>
+      <div class="result" id="result">
+        <div class="eyebrow">mYo School · Aprenda Falando</div>
+        <h2>O teu primeiro passo começa aqui.</h2>
+        <p id="resultcopy">A aprendizagem pode começar ao teu ritmo, com aulas em vídeo e material de apoio.</p>
+        <button class="goldbtn" id="checkout">QUERO APRENDER INGLÊS · 350 MT →</button>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="footer">mYo School · Aprenda Falando · Formação online</div>
+</main>
+<script>
+/* Checkout: inserir o URL real antes de publicar. */
+const CHECKOUT_URL = "";
+const videos = ["video1.mp4","video2.mp4","video3.mp4","video4.mp4","video5.mp4"];
+const video = document.getElementById("story");
+const start = document.getElementById("start");
+const veil = document.getElementById("quizveil");
+const counter = document.getElementById("counter");
+const bars = [...document.querySelectorAll("#progress b")];
+let index = 0, started = false, answered = false, quizShown = false, selected = "";
+function track(name,data={},custom=false){
+  if(typeof window.myoMetaEvent==="function") return window.myoMetaEvent(name,data,custom);
+}
+function loadVideo(i,autoplay){
+  index=i; quizShown=false;
+  video.src=videos[i]; video.load();
+  counter.textContent=String(i+1).padStart(2,"0")+" / 05";
+  bars.forEach((b,j)=>b.style.width=j<i?"100%":"0%");
+  if(autoplay) video.play().catch(()=>{});
+}
+function begin(){
+  started=true; start.style.display="none";
+  track("StartQuiz",{content_name:"mYo School English Quiz",content_category:"Educação online"});
+  loadVideo(0,true);
+}
+document.getElementById("begin").addEventListener("click",begin);
+video.addEventListener("timeupdate",()=>{
+  if(!video.duration) return;
+  bars[index].style.width=(video.currentTime/video.duration*100)+"%";
+  if(index===4 && video.duration-video.currentTime<=3.2 && !quizShown){
+    quizShown=true; veil.classList.add("show");
+    track("ViewQuizQuestion",{question:"Qual seria a tua maior dificuldade com o inglês?"},true);
+  }
+});
+video.addEventListener("ended",()=>{
+  if(index<4){loadVideo(index+1,true);}
+  else if(!quizShown){quizShown=true;veil.classList.add("show");}
+});
+document.querySelectorAll(".answer").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".answer").forEach(x=>x.classList.remove("selected"));
+    btn.classList.add("selected"); selected=btn.dataset.answer;
+    if(answered) return;
+    answered=true;
+    track("QuizAnswer",{question:"Qual seria a tua maior dificuldade com o inglês?",answer:selected},true);
+    document.getElementById("questionview").style.display="none";
+    document.getElementById("result").classList.add("show");
+    document.getElementById("resultcopy").textContent="Percebemos: "+selected.toLowerCase()+". A mYo School oferece 73 videoaulas, manual PDF e certificado digital, para estudares à distância ao teu ritmo.";
+  });
+});
+document.getElementById("checkout").addEventListener("click",()=>{
+  const data={content_name:"Curso Online de Inglês — mYo School",content_category:"Educação online",value:350,currency:"MZN",answer:selected};
+  track("InitiateCheckout",data);
+  track("ClickCTA",{destination:"checkout",label:"QUERO APRENDER INGLÊS · 350 MT"},true);
+  if(typeof window.myoTrack==="function") window.myoTrack("begin_checkout",{metadata:{href:CHECKOUT_URL||location.href,label:"Quiz mYo School",page:location.pathname,answer:selected}});
+  if(CHECKOUT_URL.trim()) location.href=CHECKOUT_URL;
+  else alert("O checkout ainda não está ligado. Insere o URL real em CHECKOUT_URL antes de publicar.");
+});
+</script>
+<script src="https://myo-tracking.trunkstruly.workers.dev/_api/tracker" defer></script>
+<script>
+
+/* mYo tracking — Meta Pixel + evento de checkout */
+document.addEventListener('click', function(event) {
+  const trigger = event.target && event.target.closest
+    ? event.target.closest('a[href="#inscricao"], #enrolButton')
+    : null;
+  if (!trigger) return;
+
+  const ctaData = {
+    destination: 'inscricao',
+    page: location.pathname,
+    label: (trigger.textContent || '').trim()
+  };
+  if (typeof window.myoMetaEvent === 'function') {
+    window.myoMetaEvent('InitiateCheckout', ctaData);
+    window.myoMetaEvent('ClickCTA', ctaData, true);
+  }
+
+  if (typeof window.myoTrack === 'function') {
+    window.myoTrack('begin_checkout', {
+      metadata: {
+        href: trigger.href || window.location.href + '#inscricao',
+        label: (trigger.textContent || '').trim(),
+        page: location.pathname
+      }
+    });
+  }
+}, true);
+
+</script>
+</body></html>
